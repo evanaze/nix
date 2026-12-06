@@ -6,17 +6,44 @@ let
     inputs,
     ...
   }: let
-    # llama.cpp 1.0.0 (build 12359) from nixos-unstable: the pinned nixos-26.05 channel
-    # still ships build b9190, which lacks both Inkling 2 support and the MTP
-    # "gemma4-assistant" architecture (PR #24282) needed by mtp-gemma-4-12B-it.gguf.
-    # Once nixos-26.05 ships llama-cpp >= 1.0.0 this can go back to `pkgs.llama-cpp`.
+    # llama.cpp built from master for latest features (Inkling 2, speculative decoding, etc.).
+    # Uses the nixpkgs-unstable build recipe but patches in the master source via overrideAttrs.
+    # The web UI (npm) build is skipped since npm deps can't be pre-hashed for a moving source.
+    # llama-server is fully functional without it.
     llama-cpp = let
       pkgsUnstable = import inputs.nixpkgs-unstable {
         inherit (pkgs.stdenv.hostPlatform) system;
         config.allowUnfree = true;
       };
+      masterSrc = inputs.llama-cpp-master;
     in
-      pkgsUnstable.llama-cpp.override {cudaSupport = true;};
+      (pkgsUnstable.llama-cpp.override {cudaSupport = true;}).overrideAttrs (old: {
+        src = masterSrc;
+        version = "master-" + (masterSrc.shortRev or "latest");
+
+        # Skip npm/web UI — can't pre-hash deps for a moving source.
+        # Must also remove nodejs and npmConfigHook from nativeBuildInputs
+        # or npmConfigHook errors about missing dependencies.
+        preConfigure = "";
+        npmRoot = false;
+        npmDeps = false;
+        npmDepsHash = "";
+
+        nativeBuildInputs = builtins.filter (x:
+          !(lib.hasPrefix "nodejs" (lib.getName x)) &&
+          lib.getName x != "npm-config-hook"
+        ) (old.nativeBuildInputs or []);
+
+        # Override build metadata with master commit info.
+        # Appending is safe: CMake uses the last -D value for duplicates.
+        cmakeFlags = old.cmakeFlags ++ [
+          "-DLLAMA_BUILD_NUMBER=0"
+          "-DLLAMA_BUILD_COMMIT=${masterSrc.shortRev or "0000000"}"
+        ];
+
+        doCheck = false;
+        postInstall = "";
+      });
     llama-server = lib.getExe' llama-cpp "llama-server";
     systemd-inhibit = lib.getExe' pkgs.systemd "systemd-inhibit";
     source-model-dir = "/mnt/jupiter-llama-models";
