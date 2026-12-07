@@ -29,17 +29,20 @@ let
         npmDeps = false;
         npmDepsHash = "";
 
-        nativeBuildInputs = builtins.filter (x:
-          !(lib.hasPrefix "nodejs" (lib.getName x)) &&
-          lib.getName x != "npm-config-hook"
+        nativeBuildInputs = builtins.filter (
+          x:
+            !(lib.hasPrefix "nodejs" (lib.getName x))
+            && lib.getName x != "npm-config-hook"
         ) (old.nativeBuildInputs or []);
 
         # Override build metadata with master commit info.
         # Appending is safe: CMake uses the last -D value for duplicates.
-        cmakeFlags = old.cmakeFlags ++ [
-          "-DLLAMA_BUILD_NUMBER=0"
-          "-DLLAMA_BUILD_COMMIT=${masterSrc.shortRev or "0000000"}"
-        ];
+        cmakeFlags =
+          old.cmakeFlags
+          ++ [
+            "-DLLAMA_BUILD_NUMBER=0"
+            "-DLLAMA_BUILD_COMMIT=${masterSrc.shortRev or "0000000"}"
+          ];
 
         doCheck = false;
         postInstall = "";
@@ -134,6 +137,26 @@ let
         --repeat-penalty 1.0 \
         --jinja \
         --cache-reuse 256 \
+        --port "$PORT"
+    '';
+
+    launchScriptQwen435B = mk-launch-script "qwen4-35b-a3b" ''
+      run_llama_server "$PORT" \
+        "${llama-server}" \
+        -m "${source-model-dir}/qwen4-35ba3b/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" \
+        --mmproj "${source-model-dir}/qwen4-35ba3b/mmproj-F16.gguf" \
+        --spec-type draft-mtp --spec-draft-n-max 2 \
+        --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+        --flash-attn on \
+        --parallel 1 \
+        --ctx-size 128000 \
+        -ctk q8_0 -ctv q8_0 \
+        --temp 1.0 \
+        --top-p 0.95 \
+        --top-k 20 \
+        --min-p 0.0 \
+        --jinja \
+        --chat-template-kwargs '{"preserve_thinking": true}' \
         --port "$PORT"
     '';
 
@@ -280,6 +303,10 @@ let
           };
           "ornith-1.5-9b-q6" = {
             cmd = "${launchScriptOrnithQ6} ${"$"}{PORT}";
+            healthCheckTimeout = 600;
+          };
+          "qwen4-35b-a3b" = {
+            cmd = "${launchScriptQwen435B} ${"$"}{PORT}";
             healthCheckTimeout = 600;
           };
         };
