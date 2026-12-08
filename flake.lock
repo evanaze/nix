@@ -54,11 +54,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1796626390,
-        "narHash": "sha256-sheAaHWpluPlphedBeTidY+z5NGiFLhEBNHvy0lGrBg=",
+        "lastModified": 1796650754,
+        "narHash": "sha256-UJ8UJqHC3uBmcSzgP85uxDZxDzsO5o1VL1geUIErveU=",
         "owner": "moraxyc",
         "repo": "deepseek-harness.nix",
-        "rev": "3eb0ecc3c45b917387f59ce7733b9a1676ea086e",
+        "rev": "91e0b5383e8a61751e8006ee79e53885a061649d",
         "type": "github"
       },
       "original": {
@@ -271,11 +271,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1796612422,
-        "narHash": "sha256-MHlFxuOn1jvvl/6t6sgNeIxwhyi1XDgMCrfqrZ2Te8U=",
+        "lastModified": 1796671789,
+        "narHash": "sha256-VtQ8Gi6QLKnPyoS/kNq9SHcF/d9GfuOrgVOKVeSBJjE=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "e92100b9874c33aa8a1d6b27304a19758ca42e04",
+        "rev": "c459db3f53ab2d94309434c4a67bfd0287844f14",
         "type": "github"
       },
       "original": {
@@ -339,11 +339,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796627553,
-        "narHash": "sha256-uXXSM+uqMyum21m4cX18wDZq3pK2BSfQ+LkUNhsZ/Pk=",
+        "lastModified": 1796715399,
+        "narHash": "sha256-48FsNCEAs+ZKMocBhfn6ZjvP6KLmHI2xNlL0Tdo80j8=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "7266f1074d940161b2af38b5f9f9b2439ad894f7",
+        "rev": "c4d08937bdf2dceaaa2db6a00e8425dbaf587fb2",
         "type": "github"
       },
       "original": {
@@ -401,11 +401,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796619730,
-        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -435,11 +435,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796627087,
-        "narHash": "sha256-Sv6xykvgZpOqOQjq4qhCTa8FxL3ba7a7OW3y7t0UnKw=",
+        "lastModified": 1796715336,
+        "narHash": "sha256-6WXQ6MknVc+KSz7zlUzUKjaZdUaqCnX0rYzwPH5Uyvk=",
         "owner": "ggml-org",
         "repo": "llama.cpp",
-        "rev": "05446fd8bd13905421743c10e7311f5915ca9501",
+        "rev": "4f9c6e7bfd87267bc80fee13132d0c6227ccf247",
         "type": "github"
       },
       "original": {
@@ -493,11 +493,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1796616254,
-        "narHash": "sha256-iVqYrEK+Q6R2gK8FBzSpucXfWD6a/RrHx35x60eZhtI=",
+        "lastModified": 1796679987,
+        "narHash": "sha256-5w7CMVJNMrpLmmYD12rPbxmHSZDFpIpqEdpM1AZaS/4=",
         "owner": "kiriwalawren",
         "repo": "nixflix",
-        "rev": "f17b3e4b99577ffff6b6f08abff53e1752a73855",
+        "rev": "bdac86401c94621855ae1f7e00e4d87bc42e9731",
         "type": "github"
       },
       "original": {
@@ -819,11 +819,11 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1796627572,
-        "narHash": "sha256-bwBodd/uRI9alapa8g60mBaGyNcxKEqJ8WvY+L3RoZQ=",
+        "lastModified": 1796713237,
+        "narHash": "sha256-0OMoSrIT/uX84Z7Z/ZvgLjBDDsTc73XZ1aYdonA8BiA=",
         "owner": "getpaseo",
         "repo": "paseo",
-        "rev": "82ea12b251a8b69e3a88eaaa952e7d97edb9edae",
+        "rev": "56e1eb334fc0acf2bc537cd9a0cafc966c4cb3cf",
         "type": "github"
       },
       "original": {
@@ -935,11 +935,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796303628,
-        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
         "type": "github"
       },
       "original": {
