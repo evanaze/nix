@@ -104,6 +104,7 @@ jobs:
         if: steps.check.outputs.update == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
+          token: ${{ secrets.REPO_MAINTENANCE_PAT }}
           branch: automation/update-caddy-plugin
           delete-branch: true
           title: "auto: update caddy cache-handler plugin to ${{ steps.check.outputs.latest }}"
