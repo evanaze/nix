@@ -9,7 +9,6 @@
     };
   in {
     packages = {
-      dirac = pkgs.callPackage ../pkgs/dirac {};
       hermes-webui = pkgs.callPackage ../pkgs/hermes-webui {};
       llama-prisma = pkgs.callPackage ../pkgs/llama-prisma {};
       nupd = pkgs.callPackage ../pkgs/nupd {};
