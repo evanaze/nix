@@ -1,10 +1,29 @@
 let
+  # Workaround for NixOS/nixpkgs#599382: python3.14-openexr-3.5.4 fails to
+  # build (requires build>=1.6.1 / scikit-build-core>=1.1.1, nixpkgs only has
+  # 1.5.1 / 1.0.2). openexr is only a *test* dependency of pillow-jxl-plugin,
+  # so disabling its checks unblocks immich-ml. Remove once the fix lands in
+  # nixos-26.11.
+  pillowJxlOverlay = final: prev: {
+    pythonPackagesExtensions =
+      (prev.pythonPackagesExtensions or [])
+      ++ [
+        (_pyFinal: pyPrev: {
+          pillow-jxl-plugin = pyPrev.pillow-jxl-plugin.overridePythonAttrs {
+            doCheck = false;
+          };
+        })
+      ];
+  };
+
   module = {
     lib,
     pkgs,
     username,
     ...
   }: {
+    nixpkgs.overlays = [pillowJxlOverlay];
+
     users.groups.media = {};
 
     users.users.${username}.extraGroups = ["media"];

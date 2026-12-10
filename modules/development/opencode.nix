@@ -38,7 +38,7 @@ let
         package = opencodeWithNocodbEnv;
         extraPackages = [pkgs.mcp-nixos];
         web.environmentFile = nocodbEnvFile;
-        tui.theme = "catppuccin";
+        cli.theme = "catppuccin";
         settings = {
           autoupdate = true;
           lsp = true;
