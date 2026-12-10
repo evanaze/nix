@@ -5,7 +5,7 @@
 }:
 buildGoModule {
   pname = "svr-mgmt";
-  version = "1.0.0";
+  version = "0-unstable-2026-09-02";
 
   src = fetchFromGitHub {
     owner = "evanaze";

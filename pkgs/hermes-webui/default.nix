@@ -7,13 +7,13 @@
   hermes-agent ? null,
 }:
 let
-  version = "0.52.732";
+  version = "0.52.786";
 
   src = fetchFromGitHub {
     owner = "nesquena";
     repo = "hermes-webui";
     rev = "v${version}";
-    hash = "sha256-vMnBQD8Xr6NAaCNkwnVBe/bkLP1apJqghY25N/BnFlA=";
+    hash = "sha256-IwyH1SquoSF9uFu+msLC3zNvVoj01sOP3DDhci8W/mE=";
   };
 
   pythonEnv =
