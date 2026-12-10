@@ -149,11 +149,6 @@ let
         - Value efficiency and correctness
         - Prefer working in small, testable increments
         - Like clear feedback loops
-
-        ## Notes
-        - This identity file was created on 2026-07-01
-        - Remnic is configured and active
-        - Identity continuity is enabled
       '';
     };
   };

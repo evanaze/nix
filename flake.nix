@@ -8,7 +8,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     # Used only for llama-cpp: nixos-26.05 still ships build b9190, while unstable
     # carries llama.cpp 1.0.0 (build 12359) with Inkling 2 support.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -25,7 +25,7 @@
     nixos-anywhere.url = "github:nix-community/nixos-anywhere";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixflix.url = "github:kiriwalawren/nixflix";
