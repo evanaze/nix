@@ -9,12 +9,9 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
-    # Used only for llama-cpp: nixos-26.05 still ships build b9190, while unstable
-    # carries llama.cpp 1.0.0 (build 12359) with Inkling 2 support.
+    # Used only for llama-cpp: unstable tracks the latest upstream llama.cpp
+    # release, while the stable nixpkgs branch lags behind.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    # Build llama-cpp from master for latest features (Inkling 2, speculative decoding, etc.).
-    # Currently upstream tag v1.1.0 (build 12774), master may have more recent fixes.
-    llama-cpp-master.url = "github:ggml-org/llama.cpp";
     deepseek-harness.url = "github:moraxyc/deepseek-harness.nix";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";

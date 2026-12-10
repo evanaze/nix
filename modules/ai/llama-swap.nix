@@ -6,47 +6,15 @@ let
     inputs,
     ...
   }: let
-    # llama.cpp built from master for latest features (Inkling 2, speculative decoding, etc.).
-    # Uses the nixpkgs-unstable build recipe but patches in the master source via overrideAttrs.
-    # The web UI (npm) build is skipped since npm deps can't be pre-hashed for a moving source.
-    # llama-server is fully functional without it.
+    # llama.cpp latest release, as packaged by nixpkgs-unstable (which tracks
+    # upstream releases closely). Built with CUDA support.
     llama-cpp = let
       pkgsUnstable = import inputs.nixpkgs-unstable {
         inherit (pkgs.stdenv.hostPlatform) system;
         config.allowUnfree = true;
       };
-      masterSrc = inputs.llama-cpp-master;
     in
-      (pkgsUnstable.llama-cpp.override {cudaSupport = true;}).overrideAttrs (old: {
-        src = masterSrc;
-        version = "master-" + (masterSrc.shortRev or "latest");
-
-        # Skip npm/web UI — can't pre-hash deps for a moving source.
-        # Must also remove nodejs and npmConfigHook from nativeBuildInputs
-        # or npmConfigHook errors about missing dependencies.
-        preConfigure = "";
-        npmRoot = false;
-        npmDeps = false;
-        npmDepsHash = "";
-
-        nativeBuildInputs = builtins.filter (
-          x:
-            !(lib.hasPrefix "nodejs" (lib.getName x))
-            && lib.getName x != "npm-config-hook"
-        ) (old.nativeBuildInputs or []);
-
-        # Override build metadata with master commit info.
-        # Appending is safe: CMake uses the last -D value for duplicates.
-        cmakeFlags =
-          old.cmakeFlags
-          ++ [
-            "-DLLAMA_BUILD_NUMBER=0"
-            "-DLLAMA_BUILD_COMMIT=${masterSrc.shortRev or "0000000"}"
-          ];
-
-        doCheck = false;
-        postInstall = "";
-      });
+      pkgsUnstable.llama-cpp.override {cudaSupport = true;};
     llama-server = lib.getExe' llama-cpp "llama-server";
     systemd-inhibit = lib.getExe' pkgs.systemd "systemd-inhibit";
     source-model-dir = "/mnt/jupiter-llama-models";
