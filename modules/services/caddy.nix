@@ -13,8 +13,8 @@ let
       # template on each request. The cache only activates where a `cache`
       # directive is present, so other virtual hosts are unaffected.
       package = lib.mkDefault (pkgs.caddy.withPlugins {
-        plugins = ["github.com/caddyserver/cache-handler@v0.16.0"];
-        hash = "sha256-Jy99K/IF+v5Sz8DGAAuKzsdaLCD6Kk6Re/VictBmHfk=";
+        plugins = ["github.com/caddyserver/cache-handler@v0.17.0"];
+        hash = "sha256-iX0AWECX3RV92qUTgHB9gWikUGr0zIQySrqM3VLn+kM=";
       });
     };
   };
