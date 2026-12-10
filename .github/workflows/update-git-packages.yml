@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.REPO_MAINTENANCE_PAT }}
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
@@ -214,6 +216,7 @@ jobs:
         if: steps.changed-packages.outputs.changed_attrs != ''
         uses: peter-evans/create-pull-request@v7
         with:
+          token: ${{ secrets.REPO_MAINTENANCE_PAT }}
           branch: automation/update-git-packages
           delete-branch: true
           title: "auto: update git package sources"
