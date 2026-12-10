@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: update-caddy-plugin-${{ github.ref }}
@@ -21,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.REPO_MAINTENANCE_PAT }}
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
@@ -100,20 +101,13 @@ jobs:
           write_expr "$real_hash"
           REPO="$PWD" nix build --impure --no-link -f "$RUNNER_TEMP/caddy-plugin.nix"
 
-      - name: Create or update pull request
+      - name: Commit and push to main
         if: steps.check.outputs.update == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.REPO_MAINTENANCE_PAT }}
-          branch: automation/update-caddy-plugin
-          delete-branch: true
-          title: "auto: update caddy cache-handler plugin to ${{ steps.check.outputs.latest }}"
-          commit-message: "ci(caddy): update cache-handler plugin to ${{ steps.check.outputs.latest }}"
-          body: |
-            Automated update of the Caddy cache-handler plugin in `modules/services/caddy.nix`.
-
-            - Previous version: `${{ steps.check.outputs.current }}`
-            - New version: `${{ steps.check.outputs.latest }}`
-            - Vendor hash recomputed and verified via a `pkgs.caddy.withPlugins` build against this flake's nixpkgs input.
-          add-paths: |
-            modules/services/caddy.nix
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modules/services/caddy.nix
+          git commit -m "ci(caddy): update cache-handler plugin to ${{ steps.check.outputs.latest }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
