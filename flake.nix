@@ -37,6 +37,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hermes-agent.url = "github:NousResearch/hermes-agent";
+    hermes-webui.url = "github:nesquena/hermes-webui";
     camoufox-nix = {
       url = "github:maximoffua/camoufox-nix";
       inputs.nixpkgs.follows = "nixpkgs";

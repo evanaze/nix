@@ -139,6 +139,7 @@ in {
       extraModules = [
         inputs.deepseek-harness.nixosModules.default
         inputs.hermes-agent.nixosModules.default
+        inputs.hermes-webui.nixosModules.default
         inputs.nixflix.nixosModules.default
         inputs.paseo.nixosModules.default
       ];

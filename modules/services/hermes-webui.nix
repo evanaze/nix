@@ -1,20 +1,11 @@
 let
   module = {
+    inputs,
     lib,
     pkgs,
-    inputs,
     username,
     ...
-  }: let
-    hermes-webui = pkgs.callPackage ../../pkgs/hermes-webui {
-      hermes-agent = pkgs.hermes-agent;
-    };
-    user-home = "/home/${username}";
-    hermes-workspaces = [
-      "${user-home}/.config/nix"
-      "${user-home}/workspace"
-    ];
-  in {
+  }: {
     users.users.hermes.extraGroups = [username];
 
     system.activationScripts.hermesWorkspaceAcl = {
@@ -37,14 +28,40 @@ let
           "$find" "$workspace" -type f ! -perm /111 -exec "$setfacl" -m u:hermes:rw {} +
         }
 
-        "$setfacl" -m u:hermes:--x ${user-home}
-        "$setfacl" -m u:hermes:--x ${user-home}/.config
+        "$setfacl" -m u:hermes:--x ${"/home/${username}"}
+        "$setfacl" -m u:hermes:--x ${"/home/${username}/.config"}
 
         ${lib.concatMapStringsSep "\n" (
             path: "grant_workspace_acl ${lib.escapeShellArg path}"
           )
-          hermes-workspaces}
+          [
+            "/home/${username}/.config/nix"
+            "/home/${username}/workspace"
+          ]}
       '';
+    };
+
+    services.hermes-webui = {
+      enable = true;
+      package = inputs.hermes-webui.packages.${pkgs.stdenv.hostPlatform.system}.hermes-webui;
+      user = "hermes";
+      group = "hermes";
+      host = "127.0.0.1";
+      port = 8787;
+      stateDir = "/mnt/eye/appdata/hermes/.hermes/webui";
+      hermesHome = "/mnt/eye/appdata/hermes/.hermes";
+      # Infer HERMES_WEBUI_PYTHON from the agent package's passthru.hermesVenv
+      # so spawned agents run with the full Hermes venv rather than the WebUI's
+      # minimal runtime env.
+      agent.package = pkgs.hermes-agent;
+      agent.dir = "${inputs.hermes-agent.outPath}";
+      extraEnvironment = {
+        HERMES_WEBUI_CHAT_BACKEND = "api_server";
+        # 0750: group-write (e.g. 0770) trips the hermes gateway's
+        # unsafe_control_permissions check; evanaze gets read-only ACLs instead
+        # (see hermesAppdataAcl in modules/hardware/jupiter/zfs.nix)
+        HERMES_HOME_MODE = "0750";
+      };
     };
 
     systemd.services.hermes-webui = {
@@ -53,24 +70,6 @@ let
         "tailscaled.service"
       ];
       wants = ["hermes-agent.service"];
-      wantedBy = ["multi-user.target"];
-      description = "Hermes WebUI - browser interface for Hermes Agent";
-      environment = {
-        HERMES_HOME = "/mnt/eye/appdata/hermes/.hermes";
-        # 0750: group-write (e.g. 0770) trips the hermes gateway's
-        # unsafe_control_permissions check; evanaze gets read-only ACLs instead
-        # (see hermesAppdataAcl in modules/hardware/jupiter/zfs.nix)
-        HERMES_HOME_MODE = "0750";
-        HERMES_WEBUI_CHAT_BACKEND = "api_server";
-        HERMES_WEBUI_AGENT_DIR = "${inputs.hermes-agent.outPath}";
-      };
-      serviceConfig = {
-        Type = "simple";
-        User = "hermes";
-        Restart = "on-failure";
-        RestartSec = "10s";
-      };
-      script = "${lib.getExe hermes-webui}";
     };
 
     systemd.services.agent-tsserve = {
