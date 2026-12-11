@@ -37,7 +37,7 @@ stdenv.mkDerivation {
     runHook preInstall
 
     mkdir -p $out/share/hermes-webui
-    cp -r api static server.py bootstrap.py managed_agent_startup.py mcp_server.py ctl.sh $out/share/hermes-webui/
+    cp -r api static server.py bootstrap.py managed_agent_startup.py startup_memory_limits.py mcp_server.py ctl.sh $out/share/hermes-webui/
     cp -r --dereference scripts $out/share/hermes-webui/ 2>/dev/null || true
 
     makeWrapper ${pythonEnv}/bin/python3 $out/bin/hermes-webui \
