@@ -111,7 +111,7 @@ let
     launchScriptQwen435B = mk-launch-script "qwen4-35b-a3b" ''
       run_llama_server "$PORT" \
         "${llama-server}" \
-        -m "${source-model-dir}/qwen4-35ba3b/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" \
+        -m "${source-model-dir}/qwen4-35ba3b/Q3/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf" \
         --mmproj "${source-model-dir}/qwen4-35ba3b/mmproj-F16.gguf" \
         --spec-type draft-mtp --spec-draft-n-max 2 \
         --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
