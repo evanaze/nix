@@ -239,6 +239,25 @@ let
         --reasoning off \
         --port "$PORT"
     '';
+
+    # PaddleOCR-VL-1.8 GGUF recognition server. The full document-parsing
+    # pipeline (PP-DocLayoutV4 + this recognizer) is driven by the `paddleocr`
+    # client in ./paddleocr.nix, which connects to this llama-swap endpoint with
+    # the `llama-cpp-server` backend and the `PaddleOCR-VL-1.8-0.9B` alias.
+    # https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8-GGUF
+    launchScriptPaddleOcr = mk-launch-script "paddleocr-vl-1.8" ''
+      run_llama_server "$PORT" \
+        "${llama-server}" \
+        -m "${source-model-dir}/paddleocr/PaddleOCR-VL-1.8-GGUF.gguf" \
+        --mmproj "${source-model-dir}/paddleocr/PaddleOCR-VL-1.8-GGUF-mmproj.gguf" \
+        --alias "PaddleOCR-VL-1.8-0.9B" \
+        --n-gpu-layers 99 \
+        --flash-attn on \
+        --ctx-size 16384 \
+        --parallel 1 \
+        --host 127.0.0.1 \
+        --port "$PORT"
+    '';
   in {
     services.llama-swap = {
       enable = true;
@@ -267,6 +286,11 @@ let
           };
           "minicpm-v-4.6" = {
             cmd = "${launchScriptMiniCPM} ${"$"}{PORT}";
+            healthCheckTimeout = 600;
+          };
+          "paddleocr-vl-1.8" = {
+            cmd = "${launchScriptPaddleOcr} ${"$"}{PORT}";
+            aliases = ["PaddleOCR-VL-1.8-0.9B"];
             healthCheckTimeout = 600;
           };
           "ornith-1.5-9b-q6" = {

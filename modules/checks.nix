@@ -22,12 +22,14 @@
         ../modules/checks.nix
         ../modules/hosts.nix
         ../modules/ai/llama-swap.nix
+        ../modules/ai/paddleocr.nix
         ../modules/ai/vllm.nix
         ../modules/hardware/jupiter/llama-models.nix
       ];
       lintFiles = [
         ../modules/checks.nix
         ../modules/ai/llama-swap.nix
+        ../modules/ai/paddleocr.nix
         ../modules/ai/vllm.nix
         ../modules/hardware/jupiter/llama-models.nix
       ];

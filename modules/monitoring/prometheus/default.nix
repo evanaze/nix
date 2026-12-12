@@ -152,6 +152,24 @@
                     annotations:
                       summary: "jupiter ZFS pool health metric is missing"
                       description: "Prometheus is not receiving the zfs_pools_healthy metric from jupiter."
+
+                  - alert: ResticBackupFailed
+                    expr: node_systemd_unit_state{name=~"restic-backups-.+[.]service",state="failed"} > 0
+                    for: 5m
+                    labels:
+                      severity: critical
+                    annotations:
+                      summary: "{{ $labels.host }} restic backup failed"
+                      description: "{{ $labels.name }} is in the failed state on {{ $labels.host }}. Run 'systemctl status {{ $labels.name }}' and 'journalctl -u {{ $labels.name }}' to see why."
+
+                  - alert: ResticBackupStale
+                    expr: time() - max by (host) (restic_backup_timestamp) > 3 * 3600
+                    for: 15m
+                    labels:
+                      severity: critical
+                    annotations:
+                      summary: "{{ $labels.host }} restic backup is stale"
+                      description: "No new restic snapshot has been written on {{ $labels.host }} for over 3 hours (last snapshot {{ $value | humanizeDuration }} ago). The scheduled backup is failing, stalled, or not running."
           ''
         ];
       };
