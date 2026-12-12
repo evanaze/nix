@@ -17,13 +17,27 @@ let
         security.secret_key = "/run/secrets/grafana";
       };
 
-      provision.datasources.settings.datasources = [
-        {
-          name = "Prometheus";
-          type = "prometheus";
-          url = "http://localhost:${toString config.services.prometheus.port}";
-        }
-      ];
+      provision = {
+        datasources.settings.datasources = [
+          {
+            name = "Prometheus";
+            type = "prometheus";
+            url = "http://localhost:${toString config.services.prometheus.port}";
+          }
+        ];
+
+        dashboards.settings.providers = [
+          {
+            name = "default";
+            # Read-only in the UI; edit the JSON in this repo instead.
+            allowUiUpdates = false;
+            # Remove dashboards from Grafana when their file is deleted.
+            disableDeletion = false;
+            updateIntervalSeconds = 30;
+            options.path = ./dashboards;
+          }
+        ];
+      };
     };
 
     systemd.services.grafana-tsserve = {
