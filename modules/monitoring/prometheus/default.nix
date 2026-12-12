@@ -8,6 +8,14 @@
 
         globalConfig.scrape_interval = "15s";
 
+        alertmanagers = [
+          {
+            static_configs = [
+              {targets = ["127.0.0.1:${toString config.services.prometheus.alertmanager.port}"];}
+            ];
+          }
+        ];
+
         scrapeConfigs = [
           {
             job_name = "nodes";
@@ -108,6 +116,24 @@
                     annotations:
                       summary: "{{ $labels.host }} SMART health check failed"
                       description: "SMART health status is unhealthy for {{ $labels.device }} on {{ $labels.host }}."
+
+                  - alert: DiskMissing
+                    expr: count(node_disk_info{host="jupiter", device=~"sd."}) < 4
+                    for: 10m
+                    labels:
+                      severity: critical
+                    annotations:
+                      summary: "jupiter disk missing"
+                      description: "Only {{ $value }} of 4 sd* disks are visible on jupiter. A disk may have failed or dropped off the bus."
+
+                  - alert: SmartSectorErrors
+                    expr: smartctl_device_attribute{attribute_name=~"Reallocated_Sector_Ct|Current_Pending_Sector|Offline_Uncorrectable", attribute_value_type="raw"} > 0
+                    for: 30m
+                    labels:
+                      severity: warning
+                    annotations:
+                      summary: "{{ $labels.host }} disk {{ $labels.device }} reports bad sectors"
+                      description: "{{ $labels.attribute_name }} is {{ $value }} on {{ $labels.device }} ({{ $labels.host }}) - an early sign of disk failure."
 
                   - alert: ZfsPoolUnhealthy
                     expr: zfs_pools_healthy{host="jupiter"} == 0
