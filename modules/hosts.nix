@@ -117,6 +117,7 @@ in {
       homeStateVersion = "23.11";
       modules = with inputs.self.modules.nixos; [
         backup
+        blackboxExporter
         business
         core
         coreFlakeUpdate
@@ -127,7 +128,6 @@ in {
         hardwareJupiterLlamaModels
         media
         monitoring
-        netdata
         prometheus
         prometheusAlertmanager
         monitoringNtfy

@@ -57,13 +57,29 @@
             ];
           }
           {
-            job_name = "netdata";
-            metrics_path = "/api/v1/allmetrics";
-            params.format = ["prometheus"];
+            job_name = "blackbox";
+            metrics_path = "/probe";
+            params = {
+              module = ["icmp"];
+            };
             static_configs = [
               {
-                targets = ["127.0.0.1:19999"];
+                targets = ["1.1.1.1"];
                 labels.host = "jupiter";
+              }
+            ];
+            relabel_configs = [
+              {
+                source_labels = ["__address__"];
+                target_label = "__param_target";
+              }
+              {
+                source_labels = ["__param_target"];
+                target_label = "instance";
+              }
+              {
+                target_label = "__address__";
+                replacement = "127.0.0.1:${toString config.services.prometheus.exporters.blackbox.port}";
               }
             ];
           }
@@ -183,13 +199,13 @@
                       description: "No new restic snapshot has been written on {{ $labels.host }} for over 3 hours (last snapshot {{ $value | humanizeDuration }} ago). The scheduled backup is failing, stalled, or not running."
 
                   - alert: InternetConnectionDown
-                    expr: '{__name__=~"netdata_ping_host_packet_loss.*"} > 90'
+                    expr: probe_success{job="blackbox"} == 0
                     for: 2m
                     labels:
                       severity: warning
                     annotations:
                       summary: "jupiter lost internet connectivity"
-                      description: "ICMP packet loss to 1.1.1.1 is {{ $value }}%. The internet connection is down or severely degraded."
+                      description: "ICMP probe to {{ $labels.instance }} is failing. The internet connection is down or severely degraded."
           ''
         ];
       };
