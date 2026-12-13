@@ -181,6 +181,15 @@
                     annotations:
                       summary: "{{ $labels.host }} restic backup is stale"
                       description: "No new restic snapshot has been written on {{ $labels.host }} for over 3 hours (last snapshot {{ $value | humanizeDuration }} ago). The scheduled backup is failing, stalled, or not running."
+
+                  - alert: InternetConnectionDown
+                    expr: '{__name__=~"netdata_ping_host_packet_loss.*"} > 90'
+                    for: 2m
+                    labels:
+                      severity: warning
+                    annotations:
+                      summary: "jupiter lost internet connectivity"
+                      description: "ICMP packet loss to 1.1.1.1 is {{ $value }}%. The internet connection is down or severely degraded."
           ''
         ];
       };
