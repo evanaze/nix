@@ -59,9 +59,10 @@ let
         ];
         settings = {
           defaultProvider = "llama-local";
-          defaultModel = "ornith-1.5-9b-q6";
+          defaultModel = "qwen4-35b-a3b-q3";
           defaultThinkingLevel = "medium";
           enabledModels = [
+            "qwen4-35b-a3b-q3"
             "gemma-4-12b-q4"
             "lfm2.5-8b-balanced"
             "minicpm-v-4.6"
@@ -91,6 +92,12 @@ let
                 supportsReasoningEffort = false;
               };
               models = [
+                {
+                  id = "qwen4-35b-a3b-q3";
+                  name = "Qwen4 35B A3B Q3";
+                  contextWindow = 128000;
+                  maxTokens = 8192;
+                }
                 {
                   id = "gemma-4-12b-q4";
                   name = "Gemma 4 12B Q4";
