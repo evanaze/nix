@@ -127,6 +127,7 @@ in {
         hardwareJupiterLlamaModels
         media
         monitoring
+        netdata
         prometheus
         prometheusAlertmanager
         monitoringNtfy

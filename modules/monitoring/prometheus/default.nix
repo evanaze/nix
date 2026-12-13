@@ -57,6 +57,17 @@
             ];
           }
           {
+            job_name = "netdata";
+            metrics_path = "/api/v1/allmetrics";
+            params.format = ["prometheus"];
+            static_configs = [
+              {
+                targets = ["127.0.0.1:19999"];
+                labels.host = "jupiter";
+              }
+            ];
+          }
+          {
             job_name = "postgres";
             static_configs = [
               {
