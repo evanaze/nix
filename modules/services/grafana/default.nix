@@ -22,6 +22,10 @@ let
           {
             name = "Prometheus";
             type = "prometheus";
+            # Pin the UID so provisioned dashboards can reference it. Without
+            # this Grafana invents one at first start, and dashboards that
+            # hardcode a UID break on a fresh dataDir.
+            uid = "PBFA97CFB590B2093";
             url = "http://localhost:${toString config.services.prometheus.port}";
           }
         ];
