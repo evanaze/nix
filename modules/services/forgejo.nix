@@ -1,5 +1,6 @@
 let
   module = {
+    config,
     lib,
     pkgs,
     ...
@@ -7,7 +8,10 @@ let
     forgejoPort = 5010;
     caddyPort = 5011;
     domain = "git.spitz-pickerel.ts.net";
+    adminUser = "evanaze";
   in {
+    sops.secrets."forgejo/admin-password".owner = "forgejo";
+
     services.forgejo = {
       enable = true;
       database.type = "postgres";
@@ -23,6 +27,16 @@ let
         actions.ENABLED = true;
       };
     };
+
+    # Declaratively ensure the admin user always exists (NixOS wiki pattern).
+    systemd.services.forgejo.preStart = let
+      adminCmd = "${lib.getExe config.services.forgejo.package} admin user";
+      pwd = config.sops.secrets."forgejo/admin-password";
+    in ''
+      ${adminCmd} create --admin --email "${adminUser}@localhost" --username ${adminUser} --password "$(tr -d '\n' < ${pwd.path})" || true
+      ## uncomment this line to change the admin user's password from sops
+      # ${adminCmd} change-password --username ${adminUser} --password "$(tr -d '\n' < ${pwd.path})" || true
+    '';
 
     services.caddy.virtualHosts."http://:${toString caddyPort}" = {
       extraConfig = ''
