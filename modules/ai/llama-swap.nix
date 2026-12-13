@@ -240,11 +240,6 @@ let
         --port "$PORT"
     '';
 
-    # PaddleOCR-VL-1.8 GGUF recognition server. The full document-parsing
-    # pipeline (PP-DocLayoutV4 + this recognizer) is driven by the `paddleocr`
-    # client in ./paddleocr.nix, which connects to this llama-swap endpoint with
-    # the `llama-cpp-server` backend and the `PaddleOCR-VL-1.8-0.9B` alias.
-    # https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8-GGUF
     launchScriptPaddleOcr = mk-launch-script "paddleocr-vl-1.8" ''
       run_llama_server "$PORT" \
         "${llama-server}" \
@@ -254,7 +249,7 @@ let
         --n-gpu-layers 99 \
         --flash-attn on \
         --ctx-size 16384 \
-        --parallel 1 \
+        --parallel 4 \
         --host 127.0.0.1 \
         --port "$PORT"
     '';
@@ -291,6 +286,14 @@ let
           "paddleocr-vl-1.8" = {
             cmd = "${launchScriptPaddleOcr} ${"$"}{PORT}";
             aliases = ["PaddleOCR-VL-1.8-0.9B"];
+            # PaddleOCR's doc_parser fires many parallel VLM chat-completions
+            # (num_workers across PDF pages). llama-swap's internal default
+            # concurrencyLimit is 10 active parallel requests per model;
+            # requests beyond it are rejected with an immediate HTTP 429
+            # (code: concurrency_limit). Raise it well above the pipeline's
+            # in-flight request count — excess requests simply queue on the
+            # llama-server slots above.
+            concurrencyLimit = 128;
             healthCheckTimeout = 600;
           };
           "ornith-1.5-9b-q6" = {
