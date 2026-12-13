@@ -109,16 +109,24 @@ let
     '';
 
     launchScriptQwen435B = mk-launch-script "qwen4-35b-a3b" ''
+      # RTX 3060 12GB: the 29GB Q3_K_XL file cannot be fully offloaded.
+      # Qwen4-A3B is a Mixture-of-Super-experts (256 experts, 8 active).
+      # Pin all expert weights to CPU/disk (mmap+lazy pages only the 8
+      # active experts into RAM per token) and let --fit auto-offload the
+      # dense/attention weights + KV cache to VRAM, keeping 128K ctx.
       run_llama_server "$PORT" \
         "${llama-server}" \
         -m "${source-model-dir}/qwen4-35ba3b/Q3/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf" \
         --mmproj "${source-model-dir}/qwen4-35ba3b/mmproj-F16.gguf" \
         --spec-type draft-mtp --spec-draft-n-max 2 \
         --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+        --n-cpu-moe 41 \
+        --fit on --fit-target 1024 --fit-ctx 128000 \
         --flash-attn on \
         --parallel 1 \
         --ctx-size 128000 \
         -ctk q8_0 -ctv q8_0 \
+        --threads 12 --threads-batch 16 \
         --temp 1.0 \
         --top-p 0.95 \
         --top-k 20 \
