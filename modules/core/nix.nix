@@ -15,9 +15,7 @@ in {
         if [ "$(hostname)" = "jupiter" ]; then
           exit 0
         fi
-        for p in "$@"; do
-          exec sudo -u ${username} nix copy --to ssh://${cacheHost} "$p"
-        done
+        exec sudo -u ${username} nix copy --to ssh://${cacheHost} "$@"
       ''}
     '';
     settings = {
