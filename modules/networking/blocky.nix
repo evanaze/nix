@@ -49,9 +49,11 @@ let
               # To re-enable, add "reddit" and "youtube" back to these lists.
               default = [
                 "ads"
+                "reddit"
               ];
               host = [
                 "ads"
+                "reddit"
               ];
             };
           };
