@@ -27,6 +27,18 @@ let
       };
     };
 
+    # The daemon spawns `ps` (procps) for its process supervision and `git`
+    # for the built-in worktree plugin, but NixOS only puts coreutils/
+    # findutils/grep/sed/systemd on a service's PATH by default. Without these,
+    # the daemon crashes every ~30s with an uncaught `spawn ps ENOENT`
+    # (supervisor restarts it in a loop), which tears down the WebSocket and
+    # shows as "transport error" in the web UI. `path` is concatenated with
+    # the default systemd packages, so the existing tools are kept.
+    systemd.services.paseo.path = [
+      pkgs.procps
+      pkgs.git
+    ];
+
     # Tailscale Serve publishes Paseo inside the tailnet, forwarding straight
     # to the daemon (TLS + WebSocket upgrade + X-Forwarded-Proto handled by
     # tailscaled), so no reverse proxy is needed in between.
