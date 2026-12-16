@@ -6,18 +6,18 @@ let
     ...
   }: let
     paseoPort = 6767;
-    caddyPort = 6768;
   in {
     services.paseo = {
       enable = true;
       openFirewall = false;
       listenAddress = "127.0.0.1";
       port = paseoPort;
-      relay = {
-        mode = "remote";
-        host = "paseo.spitz-pickerel.ts.net";
-        port = paseoPort;
-      };
+      # No relay: the self-hosted web UI is served by the daemon itself and
+      # reached directly over Tailscale Serve (per https://paseo.sh/docs/web-ui).
+      # relay.mode = "remote" would make the daemon try to connect *to* a relay
+      # server at relay.host (which this host is not) and makes the UI connect
+      # via that host instead of same-origin/localhost.
+      relay.enable = false;
       hostnames = [".spitz-pickerel.ts.net"];
       settings = {
         features.webUi.enabled = true;
@@ -27,17 +27,9 @@ let
       };
     };
 
-    services.caddy.virtualHosts."http://:${toString caddyPort}" = {
-      extraConfig = ''
-        reverse_proxy localhost:${toString paseoPort} {
-          header_up X-Forwarded-Proto https
-          header_up X-Forwarded-For {remote_host}
-          header_up X-Forwarded-Host {host}
-        }
-      '';
-    };
-
-    # Tailscale Serve publishes Paseo inside the tailnet
+    # Tailscale Serve publishes Paseo inside the tailnet, forwarding straight
+    # to the daemon (TLS + WebSocket upgrade + X-Forwarded-Proto handled by
+    # tailscaled), so no reverse proxy is needed in between.
     systemd.services.paseo-tsserve = {
       after = [
         "tailscaled-autoconnect.service"
@@ -58,7 +50,7 @@ let
         RestartSec = "10s";
       };
       script = ''
-        ${lib.getExe pkgs.tailscale} serve --service=svc:paseo --https=443 http://127.0.0.1:${toString caddyPort}
+        ${lib.getExe pkgs.tailscale} serve --service=svc:paseo --https=443 http://127.0.0.1:${toString paseoPort}
       '';
     };
   };
