@@ -29,7 +29,7 @@ let
         sha256 = "sha256-KvT+9Ig+1dokqZLjTnETAaLBDbj4xDoDzdm2hiwA4/8=";
         message = ''
           Proprietary Kyocera driver. Add it to the store with:
-            nix-store --add-fixed sha256 /path/to/Debian/kyodialog_amd64/kyodialog_4.0-1_amd64.deb
+            nix-store --add-fixed sha256 /home/evanaze/Downloads/6053ci_6003i_Series_Linux_tar/6053ci_6003i_Series_Linux/Debian/kyodialog_amd64/kyodialog_4.0-1_amd64.deb
         '';
       };
 

@@ -107,6 +107,7 @@ in {
       extraModules = [
         inputs.deepseek-harness.nixosModules.default
         inputs.nixos-hardware.nixosModules.framework-13-7040-amd
+        {hardware.kyocera-kyodialog.enable = true;}
       ];
     };
 
