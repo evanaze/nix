@@ -8,7 +8,6 @@
       bitwarden-desktop
       brave
       calibre
-      code-cursor
       discord
       google-chrome
       hunspell
@@ -16,7 +15,7 @@
       inkscape
       jellyfin-desktop
       keymapp
-      libreoffice-fresh
+      libreoffice
       picard
       postgresql
       python314

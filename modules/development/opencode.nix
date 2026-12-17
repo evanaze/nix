@@ -80,6 +80,6 @@ let
 in {
   flake.modules.nixos = {
     developmentOpencode = module;
-    development = module;
+    # development = module;
   };
 }
