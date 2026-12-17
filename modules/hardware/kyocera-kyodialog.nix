@@ -90,6 +90,6 @@ let
 in {
   flake.modules.nixos = {
     hardwareKyoceraPrinter = module;
-    hardware = module;
+    hardwareMars = module;
   };
 }
