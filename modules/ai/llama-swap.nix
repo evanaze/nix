@@ -289,14 +289,7 @@ let
           "paddleocr-vl-1.8" = {
             cmd = "${launchScriptPaddleOcr} ${"$"}{PORT}";
             aliases = ["PaddleOCR-VL-1.8-0.9B"];
-            # PaddleOCR's doc_parser fires many parallel VLM chat-completions
-            # (num_workers across PDF pages). llama-swap's internal default
-            # concurrencyLimit is 10 active parallel requests per model;
-            # requests beyond it are rejected with an immediate HTTP 429
-            # (code: concurrency_limit). Raise it well above the pipeline's
-            # in-flight request count — excess requests simply queue on the
-            # llama-server slots above.
-            concurrencyLimit = 128;
+            concurrencyLimit = 200;
             healthCheckTimeout = 600;
           };
           "ornith-1.5-9b-q6" = {
