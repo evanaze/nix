@@ -101,8 +101,9 @@ let
         enable = true;
       };
 
-      usenetClients.sabnzbd.settings = {
+      usenetClients.sabnzbd = {
         enable = true;
+        settings = {
         misc = {
           api_key._secret = config.sops.secrets."sabnzbd/api_key".path;
           nzb_key._secret = config.sops.secrets."sabnzbd/nzb_key".path;
@@ -133,6 +134,7 @@ let
             backup = true;
           }
         ];
+        };
       };
 
       jellyfin = {
