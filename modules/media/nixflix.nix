@@ -174,36 +174,32 @@ let
       };
     };
 
-    systemd.services.seerr-setup.wantedBy = lib.mkForce [];
-    systemd.services.seerr-setup.serviceConfig.SuccessExitStatus = [
-      "0"
-      "1"
-    ];
-    systemd.services.seerr-user-settings.wantedBy = lib.mkForce [];
-    systemd.services.seerr-user-settings.serviceConfig.SuccessExitStatus = [
-      "0"
-      "1"
-    ];
-    systemd.services.seerr-jellyfin.wantedBy = lib.mkForce [];
-    systemd.services.seerr-jellyfin.serviceConfig.SuccessExitStatus = [
-      "0"
-      "1"
-    ];
-    systemd.services.seerr-radarr.wantedBy = lib.mkForce [];
-    systemd.services.seerr-radarr.serviceConfig.SuccessExitStatus = [
-      "0"
-      "1"
-    ];
-    systemd.services.seerr-sonarr.wantedBy = lib.mkForce [];
-    systemd.services.seerr-sonarr.serviceConfig.SuccessExitStatus = [
-      "0"
-      "1"
-    ];
-    systemd.services.seerr-libraries.wantedBy = lib.mkForce [];
-    systemd.services.seerr-libraries.serviceConfig.SuccessExitStatus = [
-      "0"
-      "1"
-    ];
+    systemd.services = {
+      seerr-setup = {
+        wantedBy = lib.mkForce [];
+        serviceConfig.SuccessExitStatus = ["0" "1"];
+      };
+      seerr-users = {
+        wantedBy = lib.mkForce [];
+        serviceConfig.SuccessExitStatus = ["0" "1"];
+      };
+      seerr-jellyfin = {
+        wantedBy = lib.mkForce [];
+        serviceConfig.SuccessExitStatus = ["0" "1"];
+      };
+      seerr-radarr = {
+        wantedBy = lib.mkForce [];
+        serviceConfig.SuccessExitStatus = ["0" "1"];
+      };
+      seerr-sonarr = {
+        wantedBy = lib.mkForce [];
+        serviceConfig.SuccessExitStatus = ["0" "1"];
+      };
+      seerr-libraries = {
+        wantedBy = lib.mkForce [];
+        serviceConfig.SuccessExitStatus = ["0" "1"];
+      };
+    };
 
     # Jellyfin 10.11 can report ItemId=null for libraries created before the
     # current data-dir layout, making nixflix's options update return HTTP 400.
