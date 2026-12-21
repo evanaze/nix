@@ -58,8 +58,8 @@ let
           python3
         ];
         settings = {
-          defaultProvider = "llama-local";
-          defaultModel = "qwen4-35b-a3b-q3";
+          defaultProvider = "anthropic";
+          defaultModel = "claude-haiku-latest";
           defaultThinkingLevel = "medium";
           enabledModels = [
             "qwen4-35b-a3b"
