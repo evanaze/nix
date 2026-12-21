@@ -17,6 +17,7 @@ let
       enable = true;
       settings = {
         server.hosts = ["0.0.0.0:${toString radicalePort}"];
+        rights.type = "authenticated";
         auth = {
           type = "htpasswd";
           htpasswd_filename = config.sops.secrets."radicale/htpasswd".path;
