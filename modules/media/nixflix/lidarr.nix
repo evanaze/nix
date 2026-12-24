@@ -62,7 +62,7 @@ let
   };
 in {
   flake.modules.nixos = {
-    mediaNixflix = module;
+    mediaLidarr = module;
     media = module;
   };
 }
