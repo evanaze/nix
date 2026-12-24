@@ -42,8 +42,8 @@ let
 
     common-hermes-settings = {
       model = {
-        default = "gemma-4-12b-q4";
-        provider = "local";
+        default = "qwen4/qwen4-35b-a3b";
+        provider = "openrouter";
         base_url = "https://llm.spitz-pickerel.ts.net/v1";
         context_length = 128000;
       };
@@ -76,6 +76,7 @@ let
           api_key = "none";
           model = "gemma-4-12b-q4";
           models = [
+            "qwen4-35b-a3b"
             "minicpm-v-4.6"
             "ornith-1.5-9b-q6"
             "gemma-4-12b-q4"

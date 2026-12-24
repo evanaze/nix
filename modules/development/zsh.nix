@@ -105,6 +105,7 @@ let
               sshdt = "tailscale ssh evanaze@earth.spitz-pickerel.ts.net";
               sshlt = "tailscale ssh evanaze@mars.spitz-pickerel.ts.net";
               sshnas = "tailscale ssh evanaze@jupiter.spitz-pickerel.ts.net";
+              nixfix = "pi 'Fix any NixOS build issues on the current host (hostname: $(hostname))'";
               update = "pushd $HOME/.config/nix && git pull && nix flake update && epush updating flake inputs && popd";
               unpack = "fd . $1/ -x mv {} .";
               npush = "pushd $HOME/.config/nix && epush $@ && popd";

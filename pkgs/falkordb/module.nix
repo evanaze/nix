@@ -18,13 +18,13 @@ in
 
     dontUnpack = true;
 
-    nativeBuildInputs = lib.optionals stdenv.isLinux [autoPatchelfHook];
+    nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [autoPatchelfHook];
 
     # autoPatchelfHook scans for needed libs; add more here if FalkorDB
     # pulls in extra shared libraries on Linux.
     buildInputs =
-      lib.optionals stdenv.isLinux [openssl stdenv.cc.cc.lib]
-      ++ lib.optionals stdenv.isDarwin [openssl];
+      lib.optionals stdenv.hostPlatform.isLinux [openssl stdenv.cc.cc.lib]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [openssl];
 
     installPhase = ''
       runHook preInstall
