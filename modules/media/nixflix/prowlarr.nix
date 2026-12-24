@@ -6,9 +6,7 @@ let
     pkgs,
     username,
     ...
-  }: let
-    caddyPorts = import ./default.nix;
-  in {
+  }: {
     nixflix = {
       prowlarr = {
         enable = true;
@@ -35,6 +33,7 @@ let
     sops.secrets = {
       "prowlarr/api_key" = {};
       "prowlarr/password" = {};
+      "indexer-api-keys/NZBFinder" = {};
     };
   };
 in {

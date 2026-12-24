@@ -7,7 +7,7 @@ let
     username,
     ...
   }: let
-    caddyPorts = import ./default.nix;
+    caddyPorts = (import ./_ports.nix).caddyPorts;
   in {
     nixflix = {
       lidarr = {

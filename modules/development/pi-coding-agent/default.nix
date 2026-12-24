@@ -83,6 +83,16 @@ let
         };
         models = {
           providers = {
+            "openrouter" = {
+              models = [
+                {
+                  id = "qwen/qwen4-35b-a3b";
+                  name = "Qwen4 35B A3B";
+                  contextWindow = 1048576;
+                  reasoning = true;
+                }
+              ];
+            };
             "llama-local" = {
               api = "openai-completions";
               apiKey = "none";

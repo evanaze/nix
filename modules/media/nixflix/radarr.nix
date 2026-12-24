@@ -6,9 +6,7 @@ let
     pkgs,
     username,
     ...
-  }: let
-    caddyPorts = import ./default.nix;
-  in {
+  }: {
     nixflix = {
       radarr = {
         enable = true;

@@ -6,11 +6,14 @@ let
     pkgs,
     username,
     ...
-  }: let
-    caddyPorts = import ./default.nix;
-  in {
+  }: {
     nixflix = {
       recyclarr.enable = true;
+    };
+
+    systemd.services = {
+      recyclarr.after = ["blocky.service"];
+      recyclarr.wants = ["blocky.service"];
     };
 
     sops.secrets = {};

@@ -7,7 +7,7 @@ let
     username,
     ...
   }: let
-    caddyPorts = import ./default.nix;
+    caddyPorts = (import ./_ports.nix).caddyPorts;
   in {
     # nixflix hardcodes MetadataPath to /var/lib/jellyfin/metadata but runs with
     # --datadir /mnt/eye/media/.state/jellyfin — ensure the path is traversable

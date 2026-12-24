@@ -6,10 +6,12 @@ let
     pkgs,
     username,
     ...
-  }: let
-    caddyPorts = import ./default.nix;
-  in {
+  }: {
     nixflix = {
+      downloadarr.sabnzbd = {
+        enable = true;
+      };
+
       usenetClients.sabnzbd = {
         enable = true;
         settings = {
@@ -50,6 +52,8 @@ let
     systemd.services = {};
 
     sops.secrets = {
+      "sabnzbd/api_key" = {};
+      "sabnzbd/nzb_key" = {};
       "usenet/eweka/username" = {};
       "usenet/eweka/password" = {};
       "usenet/newsgroupdirect/username" = {};
