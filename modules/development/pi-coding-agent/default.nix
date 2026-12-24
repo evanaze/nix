@@ -58,8 +58,8 @@ let
           python3
         ];
         settings = {
-          defaultProvider = "anthropic";
-          defaultModel = "claude-haiku-latest";
+          defaultProvider = "deepseek";
+          defaultModel = "deepseek-v4-flash-latest";
           defaultThinkingLevel = "medium";
           enabledModels = [
             "qwen4-35b-a3b"
