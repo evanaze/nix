@@ -42,7 +42,7 @@ let
 
     common-hermes-settings = {
       model = {
-        default = "qwen4/qwen4-35b-a3b";
+        default = "qwen/qwen4-35b-a3b";
         provider = "openrouter";
         base_url = "https://llm.spitz-pickerel.ts.net/v1";
         context_length = 128000;
