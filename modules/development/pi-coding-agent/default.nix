@@ -58,10 +58,12 @@ let
           python3
         ];
         settings = {
-          defaultProvider = "deepseek";
-          defaultModel = "deepseek-v4-flash-latest";
+          defaultProvider = "openrouter";
+          defaultModel = "qwen/qwen4-35b-a3b";
           defaultThinkingLevel = "medium";
           enabledModels = [
+            # Hosted OpenRouter copy first so it becomes the session default
+            "qwen/qwen4-35b-a3b"
             "qwen4-35b-a3b"
             "gemma-4-12b-q4"
             "lfm2.5-8b-balanced"
