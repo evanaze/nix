@@ -135,10 +135,18 @@ in {
         smartctlExporter
         networking
         services
+        servicesOpenface
         servicesPaseo
         tools
       ];
+      # Enable the OpenFace seeding stack on this NAS: 500GB community
+      # auto-seeder (payload on the dedicated eye/ai/seeder ZFS dataset) plus
+      # zero-copy cross-seeding of the llama-models export.
       extraModules = [
+        {
+          services.openface.seeder.enable = true;
+          services.openface.crossSeed.enable = true;
+        }
         inputs.deepseek-harness.nixosModules.default
         inputs.hermes-agent.nixosModules.default
         inputs.hermes-webui.nixosModules.default

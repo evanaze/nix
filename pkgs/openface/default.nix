@@ -14,9 +14,12 @@ buildGoModule rec {
     hash = "sha256-LoEvyzoZ8OZaEtsSaNNOQJZI8Rck4LPr6aii42LRWJA=";
   };
 
-  # Zero CGO dependencies; build only the unified CLI (cmd/openface),
-  # not openface-api / openface-seeder daemons.
-  subPackages = [ "cmd/openface" ];
+  # Zero CGO dependencies; build the unified CLI (cmd/openface) and the
+  # community auto-seeder daemon (cmd/openface-seeder), not openface-api.
+  subPackages = [
+    "cmd/openface"
+    "cmd/openface-seeder"
+  ];
 
   vendorHash = "sha256-8mAQQdUVkaIVswg8+dOJ0L4YtNVQa90DJ3+tHFVNVF4=";
 

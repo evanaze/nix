@@ -1,7 +1,7 @@
 {
   flake.modules.nixos.prometheus =
     # aspects/monitoring/prometheus.nix - Prometheus monitoring
-    {config, ...}: {
+    {config, lib, ...}: {
       services.prometheus = {
         enable = true;
         port = 9001;
@@ -92,6 +92,22 @@
               }
             ];
           }
+        ] ++ [
+          # OpenFace seeder status dashboard exposes Prometheus /metrics on
+          # loopback (services.openface.seeder.metricsAddr).
+          (lib.mkIf (
+            config ? services.openface
+            && config.services.openface.seeder.enable
+            && config.services.openface.seeder.metricsAddr != ""
+          ) {
+            job_name = "openface-seeder";
+            static_configs = [
+              {
+                targets = [config.services.openface.seeder.metricsAddr];
+                labels.host = "jupiter";
+              }
+            ];
+          })
         ];
 
         rules = [
