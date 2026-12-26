@@ -35,12 +35,10 @@ jobs:
           set -euo pipefail
 
           # Explicit target list only; do not discover every pkgs/* directory.
-          # Excluded: oh-my-openagent is npm/fetchurl-based, not git-source.
-          # Excluded: duck-ui is git-source but inactive/not exported in modules/packages.nix.
-          # Excluded: dragonfly-gguf-client is not maintained.
           cat > "$RUNNER_TEMP/git-package-update-targets.json" <<'JSON'
           [
             { "attr": "hermes-webui", "mode": "stable" },
+            { "attr": "openface", "mode": "stable" },
             { "attr": "svr-mgmt", "mode": "branch" }
           ]
           JSON
@@ -132,6 +130,7 @@ jobs:
 
           git diff --name-only -- \
             pkgs/hermes-webui \
+            pkgs/openface \
             pkgs/svr-mgmt \
             > "$artifact_dir/changed-package-paths.txt"
 
@@ -147,6 +146,7 @@ jobs:
 
           path_to_attr = [
               ("pkgs/hermes-webui/", "hermes-webui"),
+              ("pkgs/openface/", "openface"),
               ("pkgs/svr-mgmt/", "svr-mgmt"),
           ]
 
@@ -202,6 +202,9 @@ jobs:
               hermes-webui)
                 nix build .#hermes-webui
                 ;;
+              openface)
+                nix build .#openface
+                ;;
               svr-mgmt)
                 nix build .#svr-mgmt
                 ;;
@@ -229,4 +232,5 @@ jobs:
             Build verification passed for each changed attr in the previous step with the matching `nix build .#<attr>` command.
           add-paths: |
             pkgs/hermes-webui/**
+            pkgs/openface/**
             pkgs/svr-mgmt/**
