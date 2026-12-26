@@ -29,6 +29,7 @@ let
         "/mnt/eye"
       ];
       exclude = [
+        "/mnt/eye/ai"
         "/mnt/eye/media"
       ];
       backupPrepareCommand = ''
