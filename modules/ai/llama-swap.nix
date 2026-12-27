@@ -19,6 +19,9 @@ let
     systemd-inhibit = lib.getExe' pkgs.systemd "systemd-inhibit";
     source-model-dir = "/mnt/jupiter-llama-models";
     staging-root = "/var/tmp/llama-cpp";
+    # Local dir for the Qwen4 split GGUF: shard 2 (per-layer/n-gram embedding table)
+    # lives on NVMe; shard 1 and the mmproj are symlinks to the NAS.
+    qwen4-local-dir = "/var/lib/llama-models/qwen4";
 
     stage-helper = ''
       set -euo pipefail
@@ -111,15 +114,13 @@ let
     launchScriptQwen435B = mk-launch-script "qwen4-35b-a3b" ''
       run_llama_server "$PORT" \
         "${llama-server}" \
-        -m "${source-model-dir}/qwen4-35ba3b/Q3/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf" \
-        --mmproj "${source-model-dir}/qwen4-35ba3b/mmproj-F16.gguf" \
+        -m "${qwen4-local-dir}/Qwen4-35B-A3B-Uncensored-AD-IQ3_S-00001-of-00002.gguf" \
+        --mmproj "${qwen4-local-dir}/mmproj-F16.gguf" \
         --spec-type draft-mtp --spec-draft-n-max 2 \
-        --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
-        --n-cpu-moe 41 \
-        --fit on --fit-target 1024 --fit-ctx 128000 \
+        --fit on --fit-target 1024 --fit-ctx 32768 \
         --flash-attn on \
         --parallel 1 \
-        --ctx-size 128000 \
+        --ctx-size 32768 \
         -ctk q8_0 -ctv q8_0 \
         --threads 12 --threads-batch 16 \
         --temp 1.0 \
@@ -326,6 +327,7 @@ let
 
     systemd.tmpfiles.rules = [
       "d ${staging-root} 1777 root root -"
+      "d /var/lib/llama-models 0755 evanaze users -"
     ];
 
     systemd.services.llama-swap-stale-cleanup = {
