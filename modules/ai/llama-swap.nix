@@ -262,6 +262,9 @@ let
       enable = true;
       port = 8724;
       settings = {
+        # Global only: per-model healthCheckTimeout is ignored by llama-swap.
+        # Cold loads of the NAS-backed models can exceed the 120s default.
+        healthCheckTimeout = 900;
         models = {
           "qwen3.6-bonsai" = {
             cmd = "${launchScriptQwenBonsai} ${"$"}{PORT}";
