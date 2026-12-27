@@ -20,7 +20,7 @@ let
   };
 in {
   flake.modules.nixos = {
-    services = module;
+    # services = module;
     servicesK8sControlPlane = module;
   };
 }
