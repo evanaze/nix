@@ -77,7 +77,6 @@ in {
         inputs.nixos-hardware.nixosModules.common-pc
         inputs.nixos-hardware.nixosModules.common-pc-ssd
         inputs.nixos-hardware.nixosModules.common-cpu-intel-cpu-only
-        inputs.openface.nixosModules.default
         inputs.slippi.nixosModules.default
       ];
       homeModules = [
@@ -149,7 +148,6 @@ in {
         inputs.hermes-agent.nixosModules.default
         inputs.hermes-webui.nixosModules.default
         inputs.nixflix.nixosModules.default
-        inputs.openface.nixosModules.default
         inputs.paseo.nixosModules.default
       ];
     };
