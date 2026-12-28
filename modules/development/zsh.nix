@@ -105,7 +105,7 @@ let
               sshdt = "tailscale ssh evanaze@earth.spitz-pickerel.ts.net";
               sshlt = "tailscale ssh evanaze@mars.spitz-pickerel.ts.net";
               sshnas = "tailscale ssh evanaze@jupiter.spitz-pickerel.ts.net";
-              nixfix = "hostname | pi 'Fix any NixOS build issues on this host (hostname is read from stdin). The build command is `nh os switch ~/.config/nix`. Afterwards run nix flake check.'";
+              nixfix = "hostname | pi 'Fix any NixOS build issues on this host (hostname is read from stdin). The build command is `nh os switch ~/.config/nix`. Afterwards, run nix flake check, but only for this host's build.'";
               update = "pushd $HOME/.config/nix && git pull && nix flake update && epush updating flake inputs && popd";
               unpack = "fd . $1/ -x mv {} .";
               npush = "pushd $HOME/.config/nix && epush $@ && popd";
