@@ -6,7 +6,7 @@
 let
   version = "0.9.3";
 in
-appimageTools.wrapAppImage {
+appimageTools.wrapType2 {
   pname = "learnharness";
   inherit version;
 
