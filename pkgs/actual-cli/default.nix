@@ -1,43 +1,33 @@
 {
   lib,
-  buildNpmPackage,
+  stdenv,
   fetchurl,
   nodejs_22,
   makeWrapper,
 }: let
-  version = "26.8.1";
-  lockfile = ./package-lock.json;
-in
-  buildNpmPackage {
-    pname = "actual-cli";
-    inherit version;
-    nodejs = nodejs_22;
+  version = "26.12.0";
+in stdenv.mkDerivation {
+  pname = "actual-cli";
+  inherit version;
 
-    src = fetchurl {
-      url = "https://registry.npmjs.org/@actual-app/cli/-/cli-${version}.tgz";
-      hash = "sha256-1UAthd/As1enwzuuM0auQfEpB+ujj7myNxKYCSGH8xc=";
-    };
+  src = fetchurl {
+    url = "https://registry.npmjs.org/@actual-app/cli/-/cli-${version}.tgz";
+    hash = "sha256-s0Tmgs2VZfGjtL38QVHpOaAqVUOcvQ04D7AIzr8+n0E=";
+  };
 
-    sourceRoot = "package";
+  sourceRoot = "package";
 
-    npmDepsHash = "sha256-uu+n2n+lr9FvE+sktLJ+eq03ifqEKoYkBHOZqe/M11g=";
-    dontNpmBuild = true;
+  nativeBuildInputs = [makeWrapper];
+  buildInputs = [nodejs_22];
 
-    buildInputs = [nodejs_22];
-    nativeBuildInputs = [makeWrapper];
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/lib/actual-cli $out/bin
+    cp -r dist $out/lib/actual-cli/
+    makeWrapper ${lib.getExe nodejs_22} $out/bin/actual \
+      --add-flags "$out/lib/actual-cli/dist/cli.js"
+    runHook postInstall
+  '';
 
-    postPatch = ''
-      cp ${lockfile} ./package-lock.json
-    '';
-
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out/lib/actual-cli $out/bin
-      cp -r dist node_modules $out/lib/actual-cli/
-      makeWrapper ${lib.getExe nodejs_22} $out/bin/actual \
-        --add-flags "$out/lib/actual-cli/dist/cli.js"
-      runHook postInstall
-    '';
-
-    meta.mainProgram = "actual";
-  }
+  meta.mainProgram = "actual";
+}
