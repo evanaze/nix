@@ -145,6 +145,33 @@ in {
           services.openface.seeder.enable = true;
           services.openface.crossSeed.enable = true;
         }
+        # Upstream mismatch on nixos-26.11: prowlarr 3.2.1's global.json pins
+        # .NET SDK 10.0.405, but this branch only ships 10.0.404, so restore
+        # fails with "A compatible .NET SDK was not found". Use the matching
+        # SDK from nixpkgs-unstable until the stable branch catches up.
+        {
+          nixpkgs.overlays = [
+            (final: prev: {
+              prowlarr = let
+                sdkVersion = prev.lib.getVersion prev.dotnet-sdk_10;
+              in
+                prev.prowlarr.overrideAttrs (_old: {
+                  postPatch =
+                    (_old.postPatch or "")
+                    + ''
+                      cat > global.json <<EOF
+                      {
+                        "sdk": {
+                          "version": "${sdkVersion}",
+                          "rollForward": "latestFeature"
+                        }
+                      }
+                      EOF
+                    '';
+                });
+            })
+          ];
+        }
         inputs.hermes-agent.nixosModules.default
         inputs.hermes-webui.nixosModules.default
         inputs.nixflix.nixosModules.default
