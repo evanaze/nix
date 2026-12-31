@@ -16,6 +16,8 @@
     radiance-nix = {
       url = "github:ewtodd/radiance-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      # radiance 2.14.0 (radiance-nix itself pins 2.9.0)
+      inputs.radiance-src.url = "git+https://git.stilldeadco.de/radiance/radiance-ro?rev=9de96b5faed138c869a36611e8f269d229454c4c&shallow=1";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";

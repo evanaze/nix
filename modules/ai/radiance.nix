@@ -8,8 +8,10 @@ let
     ...
   }: let
     cfg = config.services.radiance;
-    # NOTE: radiance-nix pins 2.9.0. The Muse Glimmer 1.5 IQ4R file needs >= 2.10.
-    radiance = inputs.radiance-nix.lib.${system}.mkRadiance {inherit pkgs;};
+    # radiance-nix labels this build 2.9.0; its radiance-src input is overridden to v2.14.0 in flake.nix.
+    radiance = (inputs.radiance-nix.lib.${system}.mkRadiance {inherit pkgs;}).overrideAttrs (_: {
+      version = "2.14.0-9de96b5";
+    });
     configFile = pkgs.writeText "radiance.yaml" (lib.generators.toYAML {} {
       server = {
         host = "127.0.0.1";
@@ -73,6 +75,6 @@ let
 in {
   flake.modules.nixos = {
     aiRadiance = module;
-    # aiServer = module;
+    aiServer = module;
   };
 }
