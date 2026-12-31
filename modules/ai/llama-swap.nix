@@ -256,6 +256,24 @@ let
         --host 127.0.0.1 \
         --port "$PORT"
     '';
+
+    # Embeddings for the RSS -> FalkorDB pipeline. Runs on the RTX 3060 (the
+    # only CUDA device). Qwen3-Embedding uses last-token pooling; queries need an
+    # "Instruct: ...\nQuery: ..." prefix, documents don't. 8k ctx in a single
+    # ubatch because llama.cpp embeds each input in one pass.
+    launchScriptQwen3Embedding4B = mk-launch-script "qwen3-embedding-4b" ''
+      run_llama_server "$PORT" \
+        "${llama-server}" \
+        -m "${source-model-dir}/qwen3-embedding/Qwen3-Embedding-4B-Q8_0.gguf" \
+        --embedding \
+        --pooling last \
+        --n-gpu-layers 99 \
+        --flash-attn on \
+        --ctx-size 8192 \
+        --batch-size 8192 --ubatch-size 8192 \
+        --parallel 1 \
+        --port "$PORT"
+    '';
   in {
     services.llama-swap = {
       enable = true;
@@ -302,6 +320,11 @@ let
           "qwen4-35b-a3b" = {
             cmd = "${launchScriptQwen435B} ${"$"}{PORT}";
             healthCheckTimeout = 600;
+          };
+          "qwen3-embedding-4b" = {
+            cmd = "${launchScriptQwen3Embedding4B} ${"$"}{PORT}";
+            # Free the 3060 for chat models once an ingest run goes quiet.
+            ttl = 300;
           };
         };
       };
