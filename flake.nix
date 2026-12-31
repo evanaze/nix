@@ -13,6 +13,10 @@
     # release, while the stable nixpkgs branch lags behind.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     deepseek-harness.url = "github:moraxyc/deepseek-harness.nix";
+    radiance-nix = {
+      url = "github:ewtodd/radiance-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
     home-manager = {

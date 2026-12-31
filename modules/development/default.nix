@@ -10,6 +10,7 @@
   flake.modules.nixos.development = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       bun
+      claude-code
       nixd
       python313Packages.huggingface-hub
     ];
