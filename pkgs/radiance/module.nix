@@ -63,6 +63,7 @@ in {
         WorkingDirectory = "/var/lib/radiance";
         Restart = "on-failure";
         RestartSec = "10s";
+        RequiresMountsFor = ["/mnt/jupiter-llama-models"];
       };
     };
   };
