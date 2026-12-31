@@ -24,7 +24,7 @@
       model = cfg.modelFile;
       tp = 1;
       max-num-seqs = 4;
-      max-model-len = 200000;
+      max-model-len = 128000;
       kv-cache-dtype = "i8";
       # DFlash2 needs draft+1 to be a power of two: 1, 3, 7 or 15.
       # 15 benchmarked fastest for both prose (67 vs 52 tok/s at 7) and code (291 vs 187).
