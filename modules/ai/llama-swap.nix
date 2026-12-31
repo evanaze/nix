@@ -2,7 +2,6 @@ let
   module = {
     lib,
     pkgs,
-    config,
     inputs,
     ...
   }: let
@@ -353,28 +352,6 @@ let
             /run/current-system/sw/bin/rm -rf -- "$d"
           fi
         done
-      '';
-    };
-
-    systemd.services.llm-tsserve = {
-      after = [
-        "tailscaled-autoconnect.service"
-        "llama-swap.service"
-      ];
-      wants = [
-        "tailscaled-autoconnect.service"
-        "llama-swap.service"
-      ];
-      wantedBy = ["multi-user.target"];
-      description = "Using Tailscale Serve to publish Llama Swap";
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        Restart = "on-failure";
-        RestartSec = "10s";
-      };
-      script = ''
-        ${lib.getExe pkgs.tailscale} serve --service=svc:llm --https=443 ${toString config.services.llama-swap.port}
       '';
     };
   };

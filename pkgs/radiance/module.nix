@@ -26,7 +26,7 @@
       max-num-seqs = 4;
       max-model-len = 200000;
       kv-cache-dtype = "i8";
-      num-speculative-tokens = 15;
+      num-speculative-tokens = 8;
     };
   });
 in {
@@ -70,6 +70,28 @@ in {
         LimitMEMLOCK = "infinity";
         RequiresMountsFor = ["/mnt/jupiter-llama-models"];
       };
+    };
+
+    systemd.services.llm-tsserve = lib.mkIf cfg.enable {
+      after = [
+        "tailscaled-autoconnect.service"
+        "radiance.service"
+      ];
+      wants = [
+        "tailscaled-autoconnect.service"
+        "radiance.service"
+      ];
+      wantedBy = ["multi-user.target"];
+      description = "Using Tailscale Serve to publish Radiance";
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        Restart = "on-failure";
+        RestartSec = "10s";
+      };
+      script = ''
+        ${lib.getExe pkgs.tailscale} serve --service=svc:llm --https=443 ${toString cfg.port}
+      '';
     };
   };
 }
