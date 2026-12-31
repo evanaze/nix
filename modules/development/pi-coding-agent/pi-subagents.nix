@@ -152,10 +152,10 @@ let
           "npm:pi-intercom"
         ];
         subagents = {
-          defaultModel = "gemma-4-12b-q4";
+          defaultModel = "glimmer";
           agentOverrides = {
             planner.model = "gpt-5.4";
-            worker.model = "ornith-1.5-9b-q6";
+            worker.model = "glimmer";
             reviewer.model = "gpt-5.5";
             context-builder.model = "gpt-5.4";
             oracle.model = "gpt-5.5";

@@ -58,18 +58,13 @@ let
           python3
         ];
         settings = {
-          defaultProvider = "openrouter";
-          defaultModel = "qwen/qwen4-35b-a3b";
+          defaultProvider = "llama-local";
+          defaultModel = "glimmer";
           defaultThinkingLevel = "medium";
           enabledModels = [
-            # Hosted OpenRouter copy first so it becomes the session default
+            "glimmer"
+            # Hosted fallback
             "qwen/qwen4-35b-a3b"
-            "qwen4-35b-a3b"
-            "gemma-4-12b-q4"
-            "lfm2.5-8b-balanced"
-            "minicpm-v-4.6"
-            "ornith-1.5-9b-q6"
-            "qwen3.6-bonsai"
           ];
           packages = [
             # "npm:pi-mcp-adapter"
@@ -101,45 +96,17 @@ let
               baseUrl = "https://llm.spitz-pickerel.ts.net/v1";
               compat = {
                 supportsDeveloperRole = false;
-                supportsReasoningEffort = false;
+                # Radiance accepts reasoning_effort (none..xhigh) for glimmer.
+                supportsReasoningEffort = true;
               };
               models = [
                 {
-                  id = "qwen4-35b-a3b";
-                  name = "Qwen4 35B A3B Q3";
-                  contextWindow = 128000;
-                  maxTokens = 8192;
-                }
-                {
-                  id = "gemma-4-12b-q4";
-                  name = "Gemma 4 12B Q4";
-                  contextWindow = 128000;
-                  maxTokens = 8192;
-                }
-                {
-                  id = "lfm2.5-8b-balanced";
-                  name = "LFM 2.5 8B Balanced";
-                  contextWindow = 128000;
-                  maxTokens = 8192;
-                }
-                {
-                  id = "minicpm-v-4.6";
-                  name = "MiniCPM-V 4.6";
-                  contextWindow = 8192;
-                  maxTokens = 4096;
-                }
-                {
-                  id = "ornith-1.5-9b-q6";
-                  name = "Ornith 1.5 9B Q6_K";
+                  # Served by Radiance on the R9700 (modules/ai/radiance.nix).
+                  id = "glimmer";
+                  name = "Muse Glimmer 1.5 30B";
                   reasoning = true;
-                  contextWindow = 128000;
-                  maxTokens = 8192;
-                }
-                {
-                  id = "qwen3.6-bonsai";
-                  name = "Qwen 3.6 Ternary Bonsai 27B";
-                  contextWindow = 128000;
-                  maxTokens = 8192;
+                  contextWindow = 200000;
+                  maxTokens = 16384;
                 }
               ];
             };

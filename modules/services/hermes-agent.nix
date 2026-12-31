@@ -42,10 +42,10 @@ let
 
     common-hermes-settings = {
       model = {
-        default = "qwen/qwen4-35b-a3b";
-        provider = "openrouter";
+        default = "glimmer";
+        provider = "local";
         base_url = "https://llm.spitz-pickerel.ts.net/v1";
-        context_length = 128000;
+        context_length = 200000;
       };
       browser = {
         cloud_provider = "local";
@@ -74,15 +74,8 @@ let
         local = {
           base_url = "https://llm.spitz-pickerel.ts.net/v1";
           api_key = "none";
-          model = "gemma-4-12b-q4";
-          models = [
-            "qwen4-35b-a3b"
-            "minicpm-v-4.6"
-            "ornith-1.5-9b-q6"
-            "gemma-4-12b-q4"
-            "gemma-4-12b-q6"
-            "qwen3.6-bonsai"
-          ];
+          model = "glimmer";
+          models = ["glimmer"];
         };
       };
       platforms.api_server.enabled = true;
