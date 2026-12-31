@@ -26,7 +26,8 @@
       max-num-seqs = 4;
       max-model-len = 200000;
       kv-cache-dtype = "i8";
-      num-speculative-tokens = 8;
+      # DFlash2 needs draft+1 to be a power of two: 1, 3, 7 or 15.
+      num-speculative-tokens = 7;
     };
   });
 in {
