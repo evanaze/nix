@@ -20,7 +20,6 @@
       {
         llama-prisma = pkgs.callPackage ../pkgs/llama-prisma {};
         nupd = pkgs.callPackage ../pkgs/nupd {};
-        r9700-tune = pkgs.callPackage ../pkgs/r9700-tune {};
         openface = pkgs.callPackage ../pkgs/openface {};
         svr-mgmt = pkgs.callPackage ../pkgs/svr-mgmt {};
         stackmagic-research = pkgs.python313Packages.callPackage ../pkgs/stackmagic-research {};
