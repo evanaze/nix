@@ -9,6 +9,8 @@
   cfg = config.services.radiance;
   # radiance-nix labels this build 2.9.0; its radiance-src input is overridden to v2.14.0 in flake.nix.
   radiance = (inputs.radiance-nix.lib.${system}.mkRadiance {inherit pkgs;}).overrideAttrs (_: {
+    # src already comes from the overridden radiance-src flake input; only the label is stale.
+    __intentionallyOverridingVersion = true;
     version = "2.14.0-9de96b5";
   });
   configFile = pkgs.writeText "radiance.yaml" (lib.generators.toYAML {} {
@@ -63,6 +65,9 @@ in {
         WorkingDirectory = "/var/lib/radiance";
         Restart = "on-failure";
         RestartSec = "10s";
+        # Let radiance mlock its pinned host buffers (token embedding, checkpoint
+        # slots) so they can't be swapped; default 8 MiB limit triggers warnings.
+        LimitMEMLOCK = "infinity";
         RequiresMountsFor = ["/mnt/jupiter-llama-models"];
       };
     };
