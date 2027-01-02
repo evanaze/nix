@@ -6,18 +6,14 @@ let
     ...
   }: let
     # llama.cpp latest release, as packaged by nixpkgs-unstable (which tracks
-    # upstream releases closely). Built with CUDA (RTX 3060) and Vulkan
-    # (R9700) backends; see the device pinning in the service environment.
+    # upstream releases closely). Built with CUDA support.
     llama-cpp = let
       pkgsUnstable = import inputs.nixpkgs-unstable {
         inherit (pkgs.stdenv.hostPlatform) system;
         config.allowUnfree = true;
       };
     in
-      pkgsUnstable.llama-cpp.override {
-        cudaSupport = true;
-        vulkanSupport = true;
-      };
+      pkgsUnstable.llama-cpp.override {cudaSupport = true;};
     llama-server = lib.getExe' llama-cpp "llama-server";
     systemd-inhibit = lib.getExe' pkgs.systemd "systemd-inhibit";
     source-model-dir = "/mnt/jupiter-llama-models";
@@ -260,26 +256,6 @@ let
         --host 127.0.0.1 \
         --port "$PORT"
     '';
-
-    # Embeddings for the RSS -> FalkorDB pipeline. Runs on the R9700 next to
-    # Radiance, keeping the 3060 free for games. Qwen3-Embedding uses last-token
-    # pooling; llama.cpp appends <|endoftext|> itself. Queries need an
-    # "Instruct: ...\nQuery: ..." prefix, documents don't. 8k ctx in a single
-    # ubatch because llama.cpp embeds each input in one pass.
-    launchScriptQwen3Embedding4B = mk-launch-script "qwen3-embedding-4b" ''
-      run_llama_server "$PORT" \
-        "${llama-server}" \
-        -m "${source-model-dir}/qwen3-embedding/Qwen3-Embedding-4B-Q8_0.gguf" \
-        --device Vulkan0 \
-        --embedding \
-        --pooling last \
-        --n-gpu-layers 99 \
-        --flash-attn on \
-        --ctx-size 8192 \
-        --batch-size 8192 --ubatch-size 8192 \
-        --parallel 1 \
-        --port "$PORT"
-    '';
   in {
     services.llama-swap = {
       enable = true;
@@ -288,18 +264,6 @@ let
         # Global only: per-model healthCheckTimeout is ignored by llama-swap.
         # Cold loads of the NAS-backed models can exceed the 120s default.
         healthCheckTimeout = 900;
-        # The embedding model lives on a different GPU from the chat models,
-        # so it must not swap with them: loading it leaves the chat model
-        # running, and loading a chat model leaves it running (until its ttl).
-        routing.router = {
-          use = "group";
-          settings.groups.embeddings = {
-            swap = false;
-            exclusive = false;
-            persistent = true;
-            members = ["qwen3-embedding-4b"];
-          };
-        };
         models = {
           "qwen3.6-bonsai" = {
             cmd = "${launchScriptQwenBonsai} ${"$"}{PORT}";
@@ -339,11 +303,6 @@ let
             cmd = "${launchScriptQwen435B} ${"$"}{PORT}";
             healthCheckTimeout = 600;
           };
-          "qwen3-embedding-4b" = {
-            cmd = "${launchScriptQwen3Embedding4B} ${"$"}{PORT}";
-            # Free the R9700 VRAM once an ingest run goes quiet.
-            ttl = 300;
-          };
         };
       };
     };
@@ -366,15 +325,6 @@ let
       PrivateTmp = lib.mkForce false;
       PrivateMounts = lib.mkForce false;
       StateDirectory = "llama-cpp";
-    };
-
-    systemd.services.llama-swap.environment = {
-      # Vulkan device 0 is the RTX 3060 (already served by CUDA); expose only
-      # the R9700 (device 1), so it shows up to llama.cpp as Vulkan0.
-      GGML_VK_VISIBLE_DEVICES = "1";
-      # Default every model to the 3060 so `--fit` never spills onto the R9700
-      # that Radiance uses. Pass `--device Vulkan0` to target the R9700.
-      LLAMA_ARG_DEVICE = "CUDA0";
     };
 
     systemd.tmpfiles.rules = [
