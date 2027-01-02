@@ -23,7 +23,9 @@
       aliases = ["muse-glimmer-1.5"];
       model = cfg.modelFile;
       tp = 1;
-      max-num-seqs = 4;
+      # 2 full 128k sessions (1.76 GiB KV) instead of 4 (3.52 GiB), leaving
+      # room on the R9700 for vllm-embedding (modules/ai/vllm-embedding.nix).
+      max-num-seqs = 2;
       max-model-len = 128000;
       kv-cache-dtype = "i8";
       # DFlash2 needs draft+1 to be a power of two: 1, 3, 7 or 15.

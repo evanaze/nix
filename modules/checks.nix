@@ -27,6 +27,7 @@
         ../modules/ai/llama-swap.nix
         ../modules/ai/paddleocr.nix
         ../modules/ai/vllm.nix
+        ../modules/ai/vllm-embedding.nix
         ../modules/hardware/jupiter/llama-models.nix
       ];
       lintFiles = [
@@ -34,6 +35,7 @@
         ../modules/ai/llama-swap.nix
         ../modules/ai/paddleocr.nix
         ../modules/ai/vllm.nix
+        ../modules/ai/vllm-embedding.nix
         ../modules/hardware/jupiter/llama-models.nix
       ];
       formatFileArgs = lib.concatStringsSep " " (map toString formatFiles);
